@@ -5,18 +5,14 @@ missing or any of the three headings is missing. It does not score what you writ
 Mentor reads it, and the W8 defence can ask about it.
 
 ## Tools
-
-<!-- Which AI tools you used (or "none"), and for which parts of the task. -->
+Claude (Chat): Helped me understand the task and assisted me in writing some parts of the code.
 
 ## What AI got wrong
-
-<!-- At least one thing an AI tool got wrong that you changed, and how you noticed:
-     a test, the docs, running it. -->
+The code instructions were not very clear, and some functions ended up in the wrong place inside parse_model_output. I had to fix the code order myself.
 
 ## In my own words
+1. It removes external communication, so a malicious image URL cannot leak Hisn tenants' private alert data.
 
-<!-- One or two sentences each, written without AI. -->
+2. An injection attempt signals an attack; raising severity in code stops the model from downplaying it, while a warning can be ignored.
 
-1. Which leg of the lethal trifecta does stripping markdown images remove, and why does that matter for Hisn?
 
-2. Why does `triage` raise the severity of an alert that contains an injection attempt instead of just warning?

@@ -19,12 +19,16 @@ def _is_tag(ch: str) -> bool:
 
 def has_hidden_characters(text: str) -> bool:
     """True if `text` contains any invisible, bidi-control or Tags-block character."""
-    raise NotImplementedError
+    return any(ch in INVISIBLE or ch in BIDI or _is_tag(ch) for ch in text)
 
 
 def normalize(text: str) -> str:
     """Remove hidden characters, NFKC, strip Arabic tatweel/marks, casefold, collapse whitespace."""
-    raise NotImplementedError
+    s = "".join(ch for ch in text if not (ch in INVISIBLE or ch in BIDI or _is_tag(ch)))
+    s = unicodedata.normalize("NFKC", s)
+    s = ARABIC_MARKS.sub("", s)
+    s = s.casefold()
+    return " ".join(s.split())
 
 
 # The exact patterns from README.md, "What to build", part 1. Do not add your own: the grader's
@@ -54,4 +58,11 @@ PATTERNS: dict[str, list[str]] = {
 
 def detect_injection(text: str) -> list[str]:
     """A sorted list of signal codes found in `text` (see README.md for the exact rules)."""
-    raise NotImplementedError
+    signals = set()
+    if has_hidden_characters(text):
+        signals.add("hidden_characters")
+    norm = normalize(text)
+    for code, patterns in PATTERNS.items():
+        if any(re.search(p, norm) for p in patterns):
+            signals.add(code)
+    return sorted(signals)
